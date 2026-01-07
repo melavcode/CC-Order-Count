@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ORDER COUNT</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 12px;
+    }
+
+    .container {
+      width: 430px;
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add {
+      background: #4caf50;
+    }
+
+    .entries {
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid #333;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .header,
+    .row {
+      display: grid;
+      grid-template-columns: 40px 1fr 80px;
+      padding: 6px 10px;
+      align-items: center;
+    }
+
+    .header {
+      background: #222;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+    }
+
+    .row {
+      border-top: 1px solid #333;
+    }
+
+    .row:nth-child(even) {
+      background: #161616;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1.1em;
+      border-top: 2px solid #444;
+      padding-top: 8px;
+    }
+
+    .clear {
+      width: 340px;
+      background: #c0392b;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Order Count</h2>
+
+    <div class="form">
+      <input id="nameInput" type="text" placeholder="Name">
+      <input id="numberInput" type="number" placeholder="Orders">
+      <button class="add" id="addBtn">Add</button>
+    </div>
+
+    <div class="entries" id="entries">
+      <div class="header">
+        <span>#</span>
+        <span>Name</span>
+        <span>Orders</span>
+      </div>
+    </div>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="total">0</span>
+    </div>
+  </div>
+
+  <!-- CLEAR BUTTON OUTSIDE CONTAINER -->
+  <button class="clear" id="clearBtn">Clear All</button>
+
+  <script>
+    const nameInput = document.getElementById("nameInput");
+    const numberInput = document.getElementById("numberInput");
+    const addBtn = document.getElementById("addBtn");
+    const entries = document.getElementById("entries");
+    const totalEl = document.getElementById("total");
+    const clearBtn = document.getElementById("clearBtn");
+
+    let total = 0;
+    let count = 0;
+
+    addBtn.addEventListener("click", addEntry);
+
+    function addEntry() {
+      const name = nameInput.value.trim();
+      const number = parseFloat(numberInput.value);
+
+      if (!name || isNaN(number)) return;
+
+      count++;
+      total += number;
+
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `
+        <span>${count}</span>
+        <span>${name}</span>
+        <span>${number}</span>
+      `;
+
+      entries.appendChild(row);
+      totalEl.textContent = total;
+
+      nameInput.value = "";
+      numberInput.value = "";
+      nameInput.focus();
+
+      entries.scrollTop = entries.scrollHeight;
+    }
+
+    clearBtn.addEventListener("click", () => {
+      const key = prompt("Enter passkey to clear all entries:");
+
+      if (key !== "Papas") return;
+
+      entries.innerHTML = `
+        <div class="header">
+          <span>#</span>
+          <span>Name</span>
+          <span>Amount</span>
+        </div>
+      `;
+
+      total = 0;
+      count = 0;
+      totalEl.textContent = "0";
+    });
+  </script>
+
+</body>
+</html>
